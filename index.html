@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10291F">
+<meta name="description" content="A' La-Mode Hair &amp; Beauty Salon, women-owned at i/40-41 Gurudwara Road, Lajpat Nagar-1, New Delhi since 1985. Hair, beauty and bridal by Renu Gupta. 4.8★ on Google.">
+<title>A' La-Mode Hair &amp; Beauty Salon · आ' ला-मॉड · Lajpat Nagar, since 1985</title>
+
+<!-- ================================================================
+     A' LA-MODE — SITE CONFIG
+     Everything editable lives in this one block.
+     Edit the values, save, refresh. Nothing else needs touching.
+     ================================================================ -->
+<script>
+const SITE = {
+
+  // ---- Identity -------------------------------------------------
+  nameLatin:  "A’ La-Mode",
+  nameHindi:  "आ’ ला-मॉड",
+  tagline:    "Hair & Beauty Salon",
+  estYear:    1985,
+  proprietor: "Renu Gupta",
+
+  // ---- Contact --------------------------------------------------
+  phoneDisplay: "099990 99476",
+  phoneTel:     "+919999099476",          // used in the tel: link
+  whatsappNumber: "919999099476",         // country code + number, digits only
+  whatsappMessage:
+    "Namaste A' La-Mode! I would like to book an appointment.\n" +
+    "Name: \nService: \nPreferred day & time: ",
+  whatsappBridalMessage:
+    "Namaste! I am getting married and would like to book a bridal trial.\n" +
+    "Name: \nWedding date: ",
+
+  // ---- Address & directions -------------------------------------
+  addressLines: ["i/40-41, Gurudwara Road", "Lajpat Nagar-1, New Delhi 110024"],
+  // The directions link is pinned to this exact string:
+  mapsDestination: "A' La-Mode Hair & Beauty Salon, I-40/41, Gurudwara Road, Lajpat Nagar 1, New Delhi 110024",
+  nearestMetro: "Lajpat Nagar Metro (Pink & Violet lines)",   // CONFIRM walking time with the owner
+
+  // ---- Hours -----------------------------------------------------
+  hoursDays:  "Open daily",               // e.g. "Tue–Sun" if there is a weekly off — CONFIRM
+  hoursTime:  "10:00 am – 7:30 pm",       // closing time confirmed; opening time — CONFIRM
+  hoursNote:  "Bridal appointments can start earlier, just ask.",
+  closingLine:"Open daily till 7:30 pm",   // short version shown in the hero ribbon
+
+  // ---- Reputation ------------------------------------------------
+  rating: "4.8",
+  reviewCount: "294",
+
+  // ---- Photos ----------------------------------------------------
+  // Paste image URLs (or relative paths like "img/salon.jpg") to replace
+  // the marked placeholders. Leave "" to keep the placeholder visible.
+  images: {
+    salon:  { src: "", alt: "Inside the A' La-Mode salon" },
+    bridal: { src: "", alt: "A bride getting ready at A' La-Mode" }
+  },
+
+  // ---- Price menu (edit freely; prices are 'from' prices) --------
+  menu: [
+    {
+      group: "Hair", groupHindi: "बाल",
+      items: [
+        { name: "Haircut & finish", price: "₹800" },
+        { name: "Blow-dry & styling",             price: "₹600" },
+        { name: "Global colour",                  price: "₹3,500" },
+        { name: "Highlights & balayage",          price: "₹4,500" },
+        { name: "Keratin & smoothening",          price: "₹5,000" },
+        { name: "Hair spa & treatments",          price: "₹1,500" }
+      ]
+    },
+    {
+      group: "Beauty", groupHindi: "सौंदर्य",
+      items: [
+        { name: "Facials & clean-ups",   price: "₹1,200" },
+        { name: "Threading & waxing",    price: "₹100" },
+        { name: "Manicure · Pedicure",   price: "₹800" },
+        { name: "Party make-up",         price: "₹3,500" },
+        { name: "Saree draping & styling", price: "₹800" },
+        { name: "Mehndi (on request)",   price: "₹500" }
+      ]
+    }
+  ],
+  menuNote: "These are starting prices. The final amount depends on hair length and the products you choose, so please confirm on the phone.",
+
+  // ---- Testimonials ----------------------------------------------
+  // Real Google reviews. PERMISSION: confirm with each reviewer
+  // before the site goes live, then set approved: true.
+  testimonialsApproved: false,
+  testimonials: [
+    {
+      name: "Sushma Khattar", meta: "Google review",
+      text: "Best ever beauty salon in South Delhi. Owner Renu G. is very nice too."
+    },
+    {
+      name: "Tanisha Dhingan", meta: "Google review",
+      text: "Really very satisfied with all the hair and beauty services. Thank you Renu mam for lovely hair cut."
+    },
+    {
+      name: "Asha Soni", meta: "visits from Austria",
+      text: "Whenever I visit India, I always come to A' La-Mode. I get my haircut only from Renu… everything is done with perfection.",
+      featured: true
+    }
+  ]
+};
+</script>
+
+<!-- Fonts: Rozha One (Devanagari display) · Bodoni Moda (Latin display) · Mukta (body, Latin + Devanagari) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Mukta:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+
+<!-- Search-engine card for the business (kept in sync with the config by hand) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "A' La-Mode Hair & Beauty Salon",
+  "alternateName": "आ' ला-मॉड हेयर & ब्यूटी सैलून",
+  "foundingDate": "1985",
+  "founder": { "@type": "Person", "name": "Renu Gupta" },
+  "telephone": "+91-99990-99476",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "i/40-41, Gurudwara Road, Lajpat Nagar-1",
+    "addressLocality": "New Delhi",
+    "postalCode": "110024",
+    "addressCountry": "IN"
+  },
+  "openingHours": "Mo-Su 10:00-19:30",
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "294" }
+}
+</script>
+
+<style>
+/* ==================================================================
+   TOKENS — mehndi green, rani pink, gota gold, rose-chandan white
+   ================================================================== */
+:root{
+  --green-950:#0B1F17;
+  --green-900:#10291F;      /* dark ground */
+  --green-800:#1B3A2C;
+  --ink:      #22352B;      /* text on light */
+  --ink-soft: #4C5F53;
+  --rose-50:  #FAF1EE;      /* light ground */
+  --rose-100: #F3E2DC;
+  --rose-text:#F4E7E1;      /* body text on dark */
+  --rose-dim: #C9B4AC;      /* muted text on dark */
+  --pink-700: #A42456;      /* rani pink, on light */
+  --pink-600: #C13068;
+  --pink-300: #EF6BA0;      /* rani pink, on dark */
+  --gold-600: #B98A2F;      /* rules/borders on light (decorative) */
+  --gold-400: #D9AE5F;      /* gold text on dark */
+  --gold-300: #E8C87E;
+  --wa-green: #0E7C41;
+
+  --font-dev:  "Rozha One", "Tiro Devanagari Hindi", serif;
+  --font-disp: "Bodoni Moda", "Rozha One", Didot, serif;
+  --font-body: "Mukta", -apple-system, "Segoe UI", sans-serif;
+
+  --measure: 34rem;
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+  --bar-h: 4.25rem;
+}
+
+/* ==================================================================
+   BASE
+   ================================================================== */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:1.0625rem;              /* 17px — Mukta runs small */
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--rose-50);
+  -webkit-text-size-adjust:100%;
+  /* clear the fixed action bar */
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--pink-700); }
+h1,h2,h3{ margin:0; font-weight:400; }
+p{ margin:0 0 1em; max-width:var(--measure); }
+:focus-visible{ outline:3px solid var(--gold-400); outline-offset:3px; border-radius:2px; }
+::selection{ background:var(--pink-600); color:#fff; }
+
+.skip-link{
+  position:absolute; left:-999px; top:0; z-index:200;
+  background:var(--gold-300); color:var(--green-950);
+  padding:.6rem 1rem; font-weight:700; text-decoration:none;
+}
+.skip-link:focus{ left:0; }
+
+/* ==================================================================
+   SHARED PIECES
+   ================================================================== */
+.wrap{ max-width:68rem; margin-inline:auto; padding-inline:var(--pad); }
+
+section{ padding-block:clamp(3.5rem, 9vw, 6.5rem); }
+
+.dark{ background:var(--green-900); color:var(--rose-text); }
+.dark p{ color:var(--rose-text); }
+.dark a{ color:var(--pink-300); }
+
+/* bilingual eyebrow: hindi word · english word */
+.eyebrow{
+  display:flex; align-items:center; gap:.75rem;
+  font-size:.8125rem; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:700; color:var(--pink-700);
+  margin-bottom:1.25rem;
+}
+.eyebrow .hi{
+  font-family:var(--font-dev); font-weight:400;
+  letter-spacing:0; text-transform:none; font-size:1.05rem;
+}
+.eyebrow::after{ content:""; flex:0 0 2.5rem; height:1px; background:var(--gold-600); }
+.dark .eyebrow{ color:var(--gold-400); }
+.dark .eyebrow::after{ background:var(--gold-400); }
+
+h2{
+  font-family:var(--font-disp);
+  font-size:clamp(1.9rem, 5.5vw, 2.9rem);
+  line-height:1.12;
+  letter-spacing:.005em;
+  max-width:22ch;
+  margin-bottom:1.5rem;
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+  min-height:3rem; padding:.65rem 1.5rem;
+  border-radius:2px;                     /* card-corner sharp, not pill */
+  font-family:var(--font-body); font-size:1rem; font-weight:700;
+  text-decoration:none; cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn:active{ transform:scale(.97); }
+.btn svg{ flex:none; }
+.btn-pink{ background:var(--pink-600); color:#fff; }
+.btn-pink:hover{ background:var(--pink-700); }
+.btn-wa{ background:var(--wa-green); color:#fff; }
+.btn-wa:hover{ background:#0B6937; }
+.btn-ghost{
+  background:transparent; color:var(--gold-300);
+  border:1px solid var(--gold-600);
+}
+.btn-ghost:hover{ border-color:var(--gold-300); }
+
+/* scroll reveal */
+.reveal{ opacity:0; transform:translateY(16px); transition:opacity .55s ease-out, transform .55s ease-out; }
+.reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .btn, .btn:active{ transition:none; transform:none; }
+}
+
+/* ==================================================================
+   HERO — the bilingual nameplate
+   ================================================================== */
+.hero{
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(216,174,95,.10), transparent 60%),
+    var(--green-900);
+  color:var(--rose-text);
+  text-align:center;
+  padding-block:clamp(3.5rem, 10vw, 7rem) 0;
+}
+.hero .eyebrow{
+  justify-content:center; flex-wrap:wrap; color:var(--gold-400);
+}
+.hero .eyebrow::before{ content:""; flex:0 0 2.5rem; height:1px; background:var(--gold-400); }
+.hero .eyebrow::after{ background:var(--gold-400); }
+@media (max-width: 40em){
+  .hero .eyebrow::before, .hero .eyebrow::after{ display:none; }
+}
+
+.name-latin{
+  display:block;
+  font-family:var(--font-disp); font-style:italic; font-weight:400;
+  font-size:clamp(2.7rem, 12vw, 5.75rem);
+  line-height:1.08;
+  color:var(--rose-50);
+}
+.name-dev{
+  display:block;
+  font-family:var(--font-dev);
+  font-size:clamp(1.5rem, 6.5vw, 2.75rem);
+  line-height:1.5;                        /* room for matras */
+  color:var(--gold-300);
+  margin-top:.5rem;
+}
+.name-tag{
+  display:block;
+  margin-top:1.1rem;
+  font-size:.8125rem; font-weight:700;
+  letter-spacing:.34em; text-transform:uppercase;
+  color:var(--rose-dim);
+}
+.hero-rule{
+  width:5.5rem; height:1px; background:var(--gold-600);
+  margin:1.75rem auto; position:relative;
+}
+.hero-rule::after{
+  content:""; position:absolute; left:50%; top:50%;
+  width:7px; height:7px; background:var(--gold-400);
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.hero-lede{
+  max-width:30rem; margin-inline:auto;
+  font-size:1.125rem; color:var(--rose-text);
+}
+.hero-rating{
+  display:inline-flex; align-items:center; gap:.5rem;
+  margin-top:.75rem; color:var(--gold-300);
+}
+.stars{ display:inline-flex; gap:2px; }
+.stars svg{ width:15px; height:15px; fill:var(--gold-400); }
+.hero-cta{ margin-top:1.75rem; display:flex; justify-content:center; max-width:none; }
+
+/* the quiet fact ribbon */
+.ribbon{
+  margin-top:clamp(2.75rem, 8vw, 4.5rem);
+  border-top:1px solid rgba(217,174,95,.4);
+  border-bottom:1px solid rgba(217,174,95,.4);
+  padding:.85rem var(--pad);
+  display:flex; flex-wrap:wrap; justify-content:center;
+  column-gap:2.25rem; row-gap:.25rem;
+  font-size:.9375rem; color:var(--gold-300);
+}
+.ribbon span{ white-space:nowrap; }
+
+/* ==================================================================
+   HERITAGE
+   ================================================================== */
+.heritage-grid{ display:grid; gap:2.5rem; }
+@media (min-width: 60em){
+  .heritage-grid{ grid-template-columns: 1.15fr .85fr; gap:4.5rem; align-items:start; }
+}
+
+/* the address plaque — the signature object */
+.plaque{
+  border:1px solid var(--gold-600);
+  outline:1px solid var(--gold-600);
+  outline-offset:4px;
+  background:var(--green-900);
+  color:var(--rose-text);
+  padding:2rem 1.75rem 1.75rem;
+  text-align:center;
+  max-width:24rem;
+}
+.plaque .house{
+  font-family:var(--font-disp);
+  font-size:clamp(3.25rem, 12vw, 4.5rem);
+  line-height:1; color:var(--gold-300);
+  letter-spacing:.02em;
+}
+.plaque .street{
+  margin:.9rem 0 0; font-size:1rem; color:var(--rose-text);
+  letter-spacing:.06em;
+}
+.plaque .kicker{
+  margin:1.1rem auto 0; padding-top:1rem; max-width:17rem;
+  border-top:1px solid rgba(217,174,95,.4);
+  font-size:.9375rem; color:var(--gold-300); font-style:italic;
+  font-family:var(--font-disp);
+}
+.byline{
+  margin-top:2rem; display:flex; align-items:center; gap:1rem;
+}
+.byline .sig{
+  font-family:var(--font-disp); font-style:italic;
+  font-size:1.4rem; color:var(--pink-700);
+}
+.byline .role{ font-size:.875rem; color:var(--ink-soft); }
+
+/* ==================================================================
+   PHOTO PLACEHOLDERS — clearly marked, swapped in by config
+   ================================================================== */
+.photo{
+  position:relative; overflow:hidden;
+  border:1px solid var(--gold-600);
+  background:
+    repeating-linear-gradient(45deg, rgba(185,138,47,.18) 0 1px, transparent 1px 14px),
+    var(--rose-100);
+  aspect-ratio:4/3;
+}
+.photo.tall{ aspect-ratio:4/5; }
+.photo .ph-label{
+  position:absolute; inset:0;
+  display:grid; place-content:center; gap:.4rem;
+  text-align:center; padding:1.5rem;
+  color:var(--ink-soft); font-size:.9375rem;
+}
+.photo .ph-label strong{
+  display:block; letter-spacing:.14em; text-transform:uppercase;
+  font-size:.75rem; color:var(--pink-700);
+}
+.photo .ph-label svg{ margin:0 auto .35rem; opacity:.55; }
+.photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+/* ==================================================================
+   MENU — dotted-leader rate card
+   ================================================================== */
+.menu-card{
+  background:#fff;
+  border:1px solid var(--gold-600);
+  outline:1px solid var(--gold-600); outline-offset:4px;
+  padding:clamp(1.5rem, 5vw, 2.75rem);
+  margin-top:2.25rem;
+}
+.menu-cols{ display:grid; gap:2.25rem; }
+@media (min-width: 48em){ .menu-cols{ grid-template-columns:1fr 1fr; gap:3.5rem; } }
+.menu-group h3{
+  font-family:var(--font-disp); font-size:1.35rem; color:var(--green-900);
+  display:flex; align-items:baseline; gap:.6rem;
+  border-bottom:1px solid var(--gold-600); padding-bottom:.5rem; margin-bottom:.85rem;
+}
+.menu-group h3 .hi{ font-family:var(--font-dev); font-size:1.05rem; color:var(--pink-700); }
+.menu-row{
+  display:flex; align-items:baseline; gap:.5rem;
+  padding:.42rem 0; font-size:1rem;
+}
+.menu-row .dots{ flex:1; border-bottom:2px dotted rgba(185,138,47,.55); transform:translateY(-4px); }
+.menu-row .price{ font-weight:700; color:var(--green-900); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.menu-row .price::before{ content:"from "; font-weight:400; color:var(--ink-soft); font-size:.8125rem; }
+.menu-note{ margin:1.5rem 0 0; font-size:.9375rem; color:var(--ink-soft); max-width:none; }
+
+/* ==================================================================
+   BRIDAL — dark feature
+   ================================================================== */
+.bridal-grid{ display:grid; gap:2.5rem; }
+@media (min-width: 60em){
+  .bridal-grid{ grid-template-columns:.9fr 1.1fr; gap:4.5rem; align-items:center; }
+  .bridal-grid .photo{ order:-1; }
+}
+.bridal-points{ list-style:none; margin:0 0 1.75rem; padding:0; max-width:var(--measure); }
+.bridal-points li{
+  padding:.55rem 0 .55rem 1.6rem; position:relative;
+}
+.bridal-points li::before{
+  content:""; position:absolute; left:.15rem; top:1.05rem;
+  width:8px; height:8px; transform:rotate(45deg);
+  background:var(--pink-300);
+}
+
+/* ==================================================================
+   TESTIMONIALS
+   ================================================================== */
+.quotes{ display:grid; gap:1.25rem; margin-top:2.25rem; }
+@media (min-width: 48em){ .quotes{ grid-template-columns:repeat(3, 1fr); } }
+.quote{
+  background:#fff; border:1px solid var(--rose-100);
+  border-top:3px solid var(--gold-600);
+  padding:1.5rem 1.4rem;
+  display:flex; flex-direction:column; gap:.9rem;
+  margin:0;
+}
+.quote .stars svg{ fill:var(--gold-600); }
+.quote blockquote{ margin:0; font-size:1.0625rem; }
+.quote blockquote p{ margin:0; }
+.quote.featured{
+  background:var(--green-900); border-color:var(--green-900);
+  border-top-color:var(--pink-300); color:var(--rose-text);
+}
+.quote.featured blockquote p{
+  font-family:var(--font-disp); font-style:italic; font-size:1.2rem; line-height:1.45;
+  color:var(--rose-text);
+}
+.quote.featured .stars svg{ fill:var(--gold-400); }
+.quote.featured figcaption{ color:var(--rose-dim); }
+.quote.featured figcaption b{ color:var(--rose-50); }
+.quote figcaption{ margin-top:auto; font-size:.9375rem; color:var(--ink-soft); }
+.quote figcaption b{ color:var(--ink); display:block; font-size:1rem; }
+.quotes-foot{ margin-top:1.25rem; font-size:.9375rem; color:var(--ink-soft); }
+
+/* ==================================================================
+   VISIT
+   ================================================================== */
+.visit-grid{ display:grid; gap:2.5rem; }
+@media (min-width: 60em){ .visit-grid{ grid-template-columns:1.1fr .9fr; gap:4.5rem; } }
+.visit-address{
+  font-style:normal; font-family:var(--font-disp);
+  font-size:clamp(1.4rem, 4.5vw, 1.9rem); line-height:1.35;
+  color:var(--rose-50); margin-bottom:1.5rem;
+}
+.visit-list{ list-style:none; margin:0 0 1.75rem; padding:0; }
+.visit-list li{
+  display:flex; gap:.8rem; align-items:baseline;
+  padding:.55rem 0; border-bottom:1px solid rgba(217,174,95,.25);
+  font-size:1rem;
+}
+.visit-list li:first-child{ border-top:1px solid rgba(217,174,95,.25); }
+.visit-list .k{ flex:0 0 6.5rem; color:var(--gold-400); font-size:.8125rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
+.visit-cta{ display:flex; flex-wrap:wrap; gap:.75rem; }
+
+/* ==================================================================
+   FOOTER
+   ================================================================== */
+footer{
+  background:var(--green-950); color:var(--rose-dim);
+  text-align:center; padding:2.5rem var(--pad) 2.75rem;
+  font-size:.9375rem;
+}
+footer .f-name{ font-family:var(--font-dev); font-size:1.3rem; color:var(--gold-300); }
+footer .f-latin{ font-family:var(--font-disp); font-style:italic; color:var(--rose-text); }
+footer p{ margin:.6rem auto 0; max-width:none; }
+
+/* ==================================================================
+   FIXED ACTION BAR — thumb reach
+   ================================================================== */
+.action-bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:100;
+  display:grid; grid-template-columns:1fr 1fr; gap:.6rem;
+  padding:.55rem var(--pad) calc(.55rem + env(safe-area-inset-bottom, 0px));
+  background:rgba(11,31,23,.96);
+  border-top:1px solid rgba(217,174,95,.45);
+  backdrop-filter:blur(6px);
+}
+.action-bar .btn{ min-height:3.1rem; font-size:1.0625rem; }
+@media (min-width: 60em){
+  .action-bar{
+    left:auto; right:1.5rem; bottom:1.5rem;
+    width:22rem; border:1px solid rgba(217,174,95,.45);
+    padding:.6rem; box-shadow:0 12px 30px rgba(11,31,23,.35);
+  }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="hi" lang="hi">लाजपत नगर</span> Lajpat Nagar-1 · New Delhi</p>
+    <h1>
+      <span class="name-latin" data-bind="nameLatin">A&#8217; La-Mode</span>
+      <span class="name-dev" lang="hi" data-bind="nameHindi">आ&#8217; ला-मॉड</span>
+      <span class="name-tag" data-bind="tagline">Hair &amp; Beauty Salon</span>
+    </h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="hero-lede">Hair, beauty and bridal work at the same Lajpat Nagar address since <span data-bind="estYear">1985</span>. The owner who opened it still runs it.</p>
+    <p class="hero-rating">
+      <span class="stars" aria-hidden="true"></span>
+      <span><b data-bind="rating">4.8</b> on Google · <span data-bind="reviewCount">294</span> reviews</span>
+    </p>
+    <p class="hero-cta">
+      <a class="btn btn-ghost" data-link="whatsapp" href="#visit">Book an appointment</a>
+    </p>
+  </div>
+  <div class="ribbon" role="list">
+    <span role="listitem">Est. <span data-bind="estYear">1985</span></span>
+    <span role="listitem" lang="hi">एक ही पता · one address</span>
+    <span role="listitem">Women-owned</span>
+    <span role="listitem" data-bind="closingLine">Open daily till 7:30 pm</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERITAGE ============ -->
+<section id="heritage" aria-labelledby="heritage-h">
+  <div class="wrap heritage-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="hi" lang="hi">विरासत</span> Heritage</p>
+      <h2 id="heritage-h">The salon your mother told you about.</h2>
+      <p><b>Renu Gupta</b> opened this salon in 1985 at house i/40-41, Gurudwara Road, and gave it a French name: <i>à la mode</i>, &ldquo;in fashion.&rdquo; Forty years later it is still hers, still at the same address.</p>
+      <p>She still cuts hair herself. Read the Google reviews and you&rsquo;ll find her name in half of them. Clients who came here as brides in the nineties now bring their daughters.</p>
+      <p>The salon has been women-owned and women-run from day one. Walk-ins are welcome, though regulars will tell you to call ahead.</p>
+      <div class="byline">
+        <span class="sig" data-bind="proprietor">Renu Gupta</span>
+        <span class="role">Proprietor, since <span data-bind="estYear">1985</span></span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="plaque" role="img" aria-label="Address plaque: house i/40-41, Gurudwara Road. Forty years in house number forty.">
+        <div class="house">i/40-41</div>
+        <p class="street">Gurudwara Road · Lajpat Nagar-1</p>
+        <p class="kicker">Forty years in house number forty.</p>
+      </div>
+      <figure class="photo" id="photo-salon" style="margin:2rem 0 0;">
+        <span class="ph-label">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h1.5l1.2-1.8A1 1 0 0 1 8.5 3h7a1 1 0 0 1 .8.4L17.5 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong>Photo placeholder</strong>
+          <span lang="hi">सैलून की असली तस्वीर यहाँ लगेगी</span>
+          <span>Add your salon photo in the config block at the top of this file.</span>
+        </span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" aria-labelledby="menu-h" style="padding-top:0;">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="hi" lang="hi">सेवाएँ</span> The rate card</p>
+      <h2 id="menu-h">What things cost.</h2>
+      <p>Our working rate card, the same one we quote on the phone.</p>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-cols" id="menu-cols">
+        <noscript><p>Please call <a href="tel:+919999099476">099990 99476</a> for our full service menu and prices.</p></noscript>
+      </div>
+      <p class="menu-note" id="menu-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section id="bridal" class="dark" aria-labelledby="bridal-h">
+  <div class="wrap bridal-grid">
+    <figure class="photo tall reveal" id="photo-bridal">
+      <span class="ph-label">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h1.5l1.2-1.8A1 1 0 0 1 8.5 3h7a1 1 0 0 1 .8.4L17.5 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <strong>Photo placeholder</strong>
+        <span lang="hi">दुल्हन के काम की तस्वीर यहाँ</span>
+        <span>Add a bridal photo in the config block at the top of this file.</span>
+      </span>
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow"><span class="hi" lang="hi">दुल्हन</span> Bridal</p>
+      <h2 id="bridal-h">One bride at a time.</h2>
+      <p>Bridal is the most careful work we do. Renu plans each bride herself, and the trial happens weeks before the wedding, not the night before.</p>
+      <ul class="bridal-points">
+        <li>It starts with a sitting: bring photos of your outfit and jewellery, and decide the look together.</li>
+        <li>You get a full trial before you book the day.</li>
+        <li>If the muhurat is early, the salon opens early.</li>
+        <li>Packages for the mehndi, sangeet and wedding day are quoted after the sitting.</li>
+      </ul>
+      <a class="btn btn-pink" data-link="whatsapp-bridal" href="#visit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Zm-5.45 7.44h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87Zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.33-1.66a11.88 11.88 0 0 0 5.66 1.44h.01c6.55 0 11.89-5.34 11.89-11.88 0-3.18-1.24-6.17-3.48-8.4Z"/></svg>
+        Reserve a bridal sitting
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow"><span class="hi" lang="hi">राय</span> Reviews</p>
+      <h2 id="reviews-h">Word of mouth, since before Google.</h2>
+    </div>
+    <div class="quotes" id="quotes">
+      <noscript><p>Read our <b>294 Google reviews (4.8★)</b>: search &ldquo;A' La-Mode Lajpat Nagar.&rdquo;</p></noscript>
+    </div>
+    <p class="quotes-foot reveal">All three are from our Google listing: <b data-bind="rating">4.8</b>★ across <b data-bind="reviewCount">294</b> reviews.</p>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section id="visit" class="dark" aria-labelledby="visit-h">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="hi" lang="hi">पता</span> Visit</p>
+      <h2 id="visit-h">We haven&rsquo;t moved since 1985.</h2>
+      <address class="visit-address" id="address"></address>
+      <div class="visit-cta">
+        <a class="btn btn-pink" data-link="maps" href="#" rel="noopener" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Get directions
+        </a>
+        <a class="btn btn-ghost" data-link="tel" href="tel:+919999099476">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          <span data-bind="phoneDisplay">099990 99476</span>
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <ul class="visit-list">
+        <li><span class="k">Hours</span><span><span data-bind="hoursDays">Open daily</span>, <span data-bind="hoursTime">10:00 am – 7:30 pm</span></span></li>
+        <li><span class="k">Note</span><span data-bind="hoursNote">Bridal appointments can start earlier, just ask.</span></li>
+        <li><span class="k">Metro</span><span data-bind="nearestMetro">Lajpat Nagar Metro (Pink &amp; Violet lines)</span></li>
+        <li><span class="k">Phone</span><a data-link="tel" href="tel:+919999099476"><span data-bind="phoneDisplay">099990 99476</span></a></li>
+      </ul>
+      <p style="max-width:none; color:var(--rose-dim); font-size:.9375rem;">We take last appointments a little before closing. For colour or a bridal trial, call first so we can keep the chair free.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-name" lang="hi" data-bind="nameHindi">आ&#8217; ला-मॉड</div>
+  <div class="f-latin"><span data-bind="nameLatin">A&#8217; La-Mode</span> · Hair &amp; Beauty Salon</div>
+  <p>Women-owned since <span data-bind="estYear">1985</span> · i/40-41 Gurudwara Road, Lajpat Nagar-1, New Delhi 110024</p>
+  <p lang="hi">चालीस साल, एक ही पता।</p>
+</footer>
+
+<!-- ============ FIXED ACTION BAR ============ -->
+<nav class="action-bar" aria-label="Call or WhatsApp the salon">
+  <a class="btn btn-pink" data-link="tel" href="tel:+919999099476">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+    Call
+  </a>
+  <a class="btn btn-wa" data-link="whatsapp" href="#visit">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Zm-5.45 7.44h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87Zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.33-1.66a11.88 11.88 0 0 0 5.66 1.44h.01c6.55 0 11.89-5.34 11.89-11.88 0-3.18-1.24-6.17-3.48-8.4Z"/></svg>
+    WhatsApp
+  </a>
+</nav>
+
+<!-- ================================================================
+     RENDER — reads SITE config and fills the page. No libraries.
+     ================================================================ -->
+<script>
+(function(){
+  "use strict";
+
+  /* --- simple text bindings ------------------------------------- */
+  document.querySelectorAll("[data-bind]").forEach(function(el){
+    var v = SITE[el.getAttribute("data-bind")];
+    if (v !== undefined && v !== null) el.textContent = v;
+  });
+
+  /* --- links ------------------------------------------------------ */
+  var waHref = "https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent(SITE.whatsappMessage);
+  var waBridalHref = "https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent(SITE.whatsappBridalMessage);
+  var mapsHref = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(SITE.mapsDestination);
+  document.querySelectorAll("[data-link]").forEach(function(a){
+    switch (a.getAttribute("data-link")) {
+      case "tel":             a.href = "tel:" + SITE.phoneTel; break;
+      case "whatsapp":        a.href = waHref; break;
+      case "whatsapp-bridal": a.href = waBridalHref; break;
+      case "maps":            a.href = mapsHref; break;
+    }
+  });
+
+  /* --- stars ------------------------------------------------------ */
+  var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z"/></svg>';
+  document.querySelectorAll(".stars").forEach(function(s){ s.innerHTML = star.repeat(5); });
+
+  /* --- address ---------------------------------------------------- */
+  var addr = document.getElementById("address");
+  if (addr) addr.innerHTML = SITE.addressLines.map(function(l){
+    return "<span>" + l + "</span>";
+  }).join("<br>");
+
+  /* --- price menu -------------------------------------------------- */
+  var cols = document.getElementById("menu-cols");
+  if (cols) {
+    SITE.menu.forEach(function(group){
+      var div = document.createElement("div");
+      div.className = "menu-group";
+      var rows = group.items.map(function(it){
+        return '<div class="menu-row"><span>' + it.name +
+               '</span><span class="dots" aria-hidden="true"></span><span class="price">' +
+               it.price + "</span></div>";
+      }).join("");
+      div.innerHTML = '<h3><span class="hi" lang="hi">' + group.groupHindi + "</span>" + group.group + "</h3>" + rows;
+      cols.appendChild(div);
+    });
+    var note = document.getElementById("menu-note");
+    if (note) note.textContent = SITE.menuNote;
+  }
+
+  /* --- testimonials ------------------------------------------------ */
+  var quotes = document.getElementById("quotes");
+  if (quotes) {
+    SITE.testimonials.forEach(function(t){
+      var fig = document.createElement("figure");
+      fig.className = "quote reveal" + (t.featured ? " featured" : "");
+      fig.innerHTML =
+        '<span class="stars" aria-label="5 out of 5 stars">' + star.repeat(5) + "</span>" +
+        "<blockquote><p>&ldquo;" + t.text + "&rdquo;</p></blockquote>" +
+        "<figcaption><b>" + t.name + "</b>" + t.meta + "</figcaption>";
+      quotes.appendChild(fig);
+    });
+    if (!SITE.testimonialsApproved) {
+      console.warn("A' La-Mode: testimonials are marked NOT yet approved for publication. " +
+        "Get each reviewer's permission, then set SITE.testimonialsApproved = true.");
+    }
+  }
+
+  /* --- photos: swap placeholders when config has a URL ------------- */
+  [["salon","photo-salon"],["bridal","photo-bridal"]].forEach(function(pair){
+    var cfg = SITE.images[pair[0]], fig = document.getElementById(pair[1]);
+    if (cfg && cfg.src && fig) {
+      var img = document.createElement("img");
+      img.src = cfg.src; img.alt = cfg.alt || ""; img.loading = "lazy";
+      img.width = 800; img.height = pair[0] === "bridal" ? 1000 : 600;
+      fig.innerHTML = ""; fig.appendChild(img);
+    }
+  });
+
+  /* --- scroll reveal (skipped under reduced motion) ---------------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
